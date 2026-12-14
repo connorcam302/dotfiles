@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+
+# Machine-specific and secret overrides, sourced but never committed
+*.local
+.zshrc.local
+.secrets
+.env
+.env.*
+
+# History and state, in case they get copied in by accident
+*_history
+.viminfo
+.z
+.zcompdump*
+.netrwhist
+
+# Backups
+*.bak
+*.bak-*
