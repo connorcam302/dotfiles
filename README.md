@@ -18,8 +18,7 @@ and `install.sh` symlinks each file into place.
 ## New machine
 
 ```sh
-# 1. Homebrew, then clone
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+# 1. Clone (macOS will offer to install the Xcode command line tools for git)
 git clone https://github.com/connorcam302/dotfiles.git ~/dotfiles
 
 # 2. oh-my-zsh and its plugins
@@ -27,10 +26,18 @@ sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/too
 git clone https://github.com/zsh-users/zsh-autosuggestions ~/.oh-my-zsh/custom/plugins/zsh-autosuggestions
 git clone https://github.com/zsh-users/zsh-syntax-highlighting ~/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting
 
-# 3. Link everything and install packages
+# 3. Link everything, install Homebrew + the Brewfile, mise + its tools
 cd ~/dotfiles
 ./install.sh --dry-run   # check first
 ./install.sh --brew
+exec zsh -l              # reload the shell so brew, nvim etc. are on PATH
+```
+
+`--brew` installs Homebrew itself if it's missing. New shells find it through
+this line in `.zprofile`, so keep it there:
+
+```sh
+eval "$(/opt/homebrew/bin/brew shellenv)"
 ```
 
 The script also installs [mise](https://mise.jdx.dev) to `~/.local/bin` if it's

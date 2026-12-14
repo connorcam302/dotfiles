@@ -55,6 +55,33 @@ if [ -d "$BACKUP" ]; then
   echo "Replaced files were moved to $BACKUP"
 fi
 
+# Homebrew: a fresh install isn't on PATH until a new login shell reads
+# .zprofile, so find it at its standard location and load it for this run.
+load_brew() {
+  for b in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+    if [ -x "$b" ]; then eval "$("$b" shellenv)"; return 0; fi
+  done
+  return 1
+}
+
+if [ "$BREW" = 1 ]; then
+  if ! command -v brew >/dev/null 2>&1 && ! load_brew; then
+    echo
+    echo "installing Homebrew"
+    if [ "$DRY" = 1 ]; then
+      echo "  would: run the Homebrew installer from brew.sh"
+    else
+      /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+      load_brew || { echo "Homebrew install failed" >&2; exit 1; }
+    fi
+  fi
+  if [ -f "$DOTFILES/Brewfile" ]; then
+    echo
+    echo "brew bundle"
+    run brew bundle --file="$DOTFILES/Brewfile"
+  fi
+fi
+
 # mise: install it if missing (same way as originally, to ~/.local/bin),
 # then install the tools pinned in ~/.config/mise/config.toml
 if [ "$MISE" = 1 ]; then
@@ -69,10 +96,5 @@ if [ "$MISE" = 1 ]; then
   run "$MISE_BIN" install
 fi
 
-if [ "$BREW" = 1 ] && [ -f "$DOTFILES/Brewfile" ]; then
-  if command -v brew >/dev/null 2>&1; then
-    run brew bundle --file="$DOTFILES/Brewfile"
-  else
-    echo "Homebrew not installed: https://brew.sh" >&2
-  fi
-fi
+echo
+echo "Done. Open a new terminal (or run: exec zsh -l) to pick up the new shell config."
