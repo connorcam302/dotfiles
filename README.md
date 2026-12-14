@@ -54,7 +54,7 @@ before it's replaced, so running the script is safe.
 
 ## Work vs personal
 
-- `Brewfile` has only things that install without an admin password.
+- `Brewfile` is the bare minimum the configs need (neovim, tmux, fzf, git-lfs) plus lazygit.
   OrbStack, dotnet, MongoDB and the rest are in `Brewfile.personal`, which
   `--work` skips.
 - `.gitconfig` has no email and no credential helper. It includes

@@ -1,19 +1,9 @@
-# Installed on every machine, including the work laptop.
-# Nothing here should need an admin password.
-# Personal-only apps live in Brewfile.personal (skipped with ./install.sh --work).
+# Bare minimum, installed on every machine including the work laptop.
+# Only what the configs in home/ need to work. Everything else is in
+# Brewfile.personal (skipped with ./install.sh --work).
 
-# Shell and editor
-brew "fzf"
-brew "tmux"
 brew "neovim"
-cask "neovide-app"
-cask "ghostty"
-
-# Git
-brew "gh"
-brew "git-lfs"
+brew "tmux"
+brew "fzf"      # used by fzf-lua in Neovim
+brew "git-lfs"  # .gitconfig sets an LFS filter that requires it
 brew "lazygit"
-
-# AI coding tools
-brew "opencode"
-cask "claude-code"

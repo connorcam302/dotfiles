@@ -8,6 +8,15 @@ tap "lizardbyte/homebrew", "https://github.com/LizardByte/homebrew-homebrew"
 tap "mongodb/brew", trusted: { formulae: ["mongodb-database-tools"] }
 tap "oven-sh/bun"
 
+# Terminal and editor apps
+cask "ghostty"
+cask "neovide-app"
+
+# Git and AI tools
+brew "gh"        # personal machines log in to GitHub through gh
+brew "opencode"
+cask "claude-code"
+
 # Containers and databases
 cask "orbstack"
 brew "mongodb/brew/mongodb-community@8.0", trusted: true
