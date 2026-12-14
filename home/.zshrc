@@ -109,11 +109,11 @@ source $ZSH/oh-my-zsh.sh
 # Example aliases
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
-eval "$(/Users/connorcampbell/.local/bin/mise activate zsh)"
+eval "$($HOME/.local/bin/mise activate zsh)"
 
 alias gtnh-server='ssh opc@152.67.151.251'
 export PATH="/opt/homebrew/opt/openjdk@21/bin:$PATH"
-export PATH="/Users/connorcampbell/.local/share/roslyn/Microsoft.CodeAnalysis.LanguageServer.osx-x64.5.4.0-2.26065.11/content/LanguageServer/osx-x64:$PATH"
+export PATH="$HOME/.local/share/roslyn/Microsoft.CodeAnalysis.LanguageServer.osx-x64.5.4.0-2.26065.11/content/LanguageServer/osx-x64:$PATH"
 export PATH="/Applications/Ghostty.app/Contents/MacOS:$PATH"
 
 # Tab: accept the grey autosuggestion if one is showing, otherwise normal completion

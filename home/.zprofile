@@ -2,7 +2,7 @@
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
 ##
-# Your previous /Users/connorcampbell/.zprofile file was backed up as /Users/connorcampbell/.zprofile.macports-saved_2026-01-29_at_16:30:41
+# Your previous $HOME/.zprofile file was backed up as $HOME/.zprofile.macports-saved_2026-01-29_at_16:30:41
 ##
 
 # MacPorts Installer addition on 2026-01-29_at_16:30:41: adding an appropriate PATH variable for use with MacPorts.
