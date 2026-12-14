@@ -58,25 +58,6 @@ if [ -d "$BACKUP" ]; then
   echo "Replaced files were moved to $BACKUP"
 fi
 
-# Git identity: the shared .gitconfig has no email, it includes
-# ~/.gitconfig.local, which is per machine and never committed.
-if [ ! -f "$HOME/.gitconfig.local" ]; then
-  if [ "$WORK" = 1 ]; then hint="your work email"; else hint="e.g. connorcam123@gmail.com"; fi
-  if [ "$DRY" = 1 ]; then
-    echo
-    echo "  would: ask for this machine's git email ($hint) and write ~/.gitconfig.local"
-  elif [ -t 0 ]; then
-    echo
-    read -r -p "Git email for this machine ($hint): " git_email
-    if [ -n "$git_email" ]; then
-      printf '[user]\n\temail = %s\n' "$git_email" > "$HOME/.gitconfig.local"
-      echo "wrote ~/.gitconfig.local"
-    fi
-  else
-    echo "no ~/.gitconfig.local: create it with your [user] email" >&2
-  fi
-fi
-
 # Homebrew: a fresh install isn't on PATH until a new login shell reads
 # .zprofile, so find it at its standard location and load it for this run.
 load_brew() {
@@ -111,6 +92,41 @@ if [ "$BREW" = 1 ]; then
   else
     bundle "$DOTFILES/Brewfile.personal"
   fi
+fi
+
+# Git: the shared .gitconfig has no email or credential helper. Both live in
+# ~/.gitconfig.local, which is per machine and never committed. Work machines
+# keep whatever login IT set up (e.g. SSO); personal ones log in through gh.
+GITLOCAL="$HOME/.gitconfig.local"
+if ! git config -f "$GITLOCAL" user.email >/dev/null 2>&1; then
+  if [ "$WORK" = 1 ]; then hint="your work email"; else hint="e.g. connorcam123@gmail.com"; fi
+  if [ "$DRY" = 1 ]; then
+    echo
+    echo "  would: ask for this machine's git email ($hint) and save it in ~/.gitconfig.local"
+  elif [ -t 0 ]; then
+    echo
+    read -r -p "Git email for this machine ($hint): " git_email
+    [ -n "$git_email" ] && git config -f "$GITLOCAL" user.email "$git_email" && echo "saved email in ~/.gitconfig.local"
+  else
+    echo "no git email set: git config -f ~/.gitconfig.local user.email you@example.com" >&2
+  fi
+fi
+
+if [ "$WORK" = 0 ]; then
+  GH="$(command -v gh || echo /opt/homebrew/bin/gh)"
+  for host in https://github.com https://gist.github.com; do
+    key="credential.$host.helper"
+    if [ "$(git config -f "$GITLOCAL" --get-all "$key" 2>/dev/null | tail -1)" != "!$GH auth git-credential" ]; then
+      if [ "$DRY" = 1 ]; then
+        echo "  would: use gh for $host logins (in ~/.gitconfig.local)"
+      else
+        git config -f "$GITLOCAL" --unset-all "$key" 2>/dev/null || true
+        git config -f "$GITLOCAL" --add "$key" ""
+        git config -f "$GITLOCAL" --add "$key" "!$GH auth git-credential"
+        echo "gh set up for $host logins"
+      fi
+    fi
+  done
 fi
 
 # mise: install it if missing (same way as originally, to ~/.local/bin),

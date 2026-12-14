@@ -57,9 +57,11 @@ before it's replaced, so running the script is safe.
 - `Brewfile` has only things that install without an admin password.
   OrbStack, dotnet, MongoDB and the rest are in `Brewfile.personal`, which
   `--work` skips.
-- `.gitconfig` has no email. It includes `~/.gitconfig.local`, which the
-  install script creates on first run by asking for this machine's email
-  (personal or work). That file is never committed.
+- `.gitconfig` has no email and no credential helper. It includes
+  `~/.gitconfig.local`, which is never committed. The install script asks
+  for this machine's email on first run, and on personal machines also sets
+  `gh` as the github.com login. With `--work` it leaves logins alone, so the
+  company's SSO setup keeps working.
 
 ## Secrets
 
