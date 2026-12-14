@@ -7,8 +7,9 @@ and `install.sh` symlinks each file into place.
 
 | File | Goes to |
 |---|---|
-| zsh | `~/.zshrc`, `~/.zprofile`, `~/.oh-my-zsh/custom/themes/rex.zsh-theme` |
+| zsh | `~/.zshrc`, `~/.zprofile`, `~/.oh-my-zsh/custom/themes/rex.zsh-theme` (prompt in Rex's colours) |
 | tmux | `~/.tmux.conf` |
+| Rex | `~/.config/rex/init.lua` |
 | git | `~/.gitconfig`, `~/.config/git/ignore` |
 | Neovim | `~/.config/nvim/` (lazy.nvim, plugins pinned by `lazy-lock.json`) |
 | Ghostty | `~/.config/ghostty/config` |
