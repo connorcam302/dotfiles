@@ -6,6 +6,7 @@
 #   ./install.sh            link everything
 #   ./install.sh --dry-run  show what would happen
 #   ./install.sh --brew     also run `brew bundle` on the Brewfile
+#   ./install.sh --no-mise  skip installing mise and its tools
 
 set -euo pipefail
 
@@ -14,11 +15,13 @@ SRC="$DOTFILES/home"
 BACKUP="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 DRY=0
 BREW=0
+MISE=1
 
 for arg in "$@"; do
   case "$arg" in
     --dry-run|-n) DRY=1 ;;
     --brew) BREW=1 ;;
+    --no-mise) MISE=0 ;;
     *) echo "unknown option: $arg" >&2; exit 1 ;;
   esac
 done
@@ -50,6 +53,20 @@ done
 if [ -d "$BACKUP" ]; then
   echo
   echo "Replaced files were moved to $BACKUP"
+fi
+
+# mise: install it if missing (same way as originally, to ~/.local/bin),
+# then install the tools pinned in ~/.config/mise/config.toml
+if [ "$MISE" = 1 ]; then
+  MISE_BIN="$(command -v mise || echo "$HOME/.local/bin/mise")"
+  if [ ! -x "$MISE_BIN" ]; then
+    echo
+    echo "installing mise"
+    run sh -c 'curl -fsSL https://mise.run | sh'
+  fi
+  echo
+  echo "mise install"
+  run "$MISE_BIN" install
 fi
 
 if [ "$BREW" = 1 ] && [ -f "$DOTFILES/Brewfile" ]; then

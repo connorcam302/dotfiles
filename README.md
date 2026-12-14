@@ -33,6 +33,14 @@ cd ~/dotfiles
 ./install.sh --brew
 ```
 
+The script also installs [mise](https://mise.jdx.dev) to `~/.local/bin` if it's
+missing and runs `mise install`, so Go and Node from `~/.config/mise/config.toml`
+come back too (skip with `--no-mise`). `.zshrc` needs this line for mise to work:
+
+```sh
+eval "$(~/.local/bin/mise activate zsh)"
+```
+
 Anything already in `~` gets moved to `~/.dotfiles-backup/<timestamp>/`
 before it's replaced, so running the script is safe.
 
