@@ -1,0 +1,27 @@
+# Personal machines only. ./install.sh --brew installs this too;
+# ./install.sh --brew --work skips it. Several of these need an admin
+# password (OrbStack, dotnet-sdk) or may not be allowed on a work laptop.
+
+tap "gszhangwei/tools", trusted: true
+tap "kreulenk/brew"
+tap "lizardbyte/homebrew", "https://github.com/LizardByte/homebrew-homebrew"
+tap "mongodb/brew", trusted: { formulae: ["mongodb-database-tools"] }
+tap "oven-sh/bun"
+
+# Containers and databases
+cask "orbstack"
+brew "mongodb/brew/mongodb-community@8.0", trusted: true
+
+# Languages and SDKs (Go and Node come from mise instead)
+brew "openjdk@21"
+cask "dotnet-sdk"
+
+# Networking and servers
+brew "tailscale"
+brew "caddy"
+brew "nmap"
+brew "rclone"
+
+# Other
+cask "betterdisplay"
+brew "gszhangwei/tools/openspdd"

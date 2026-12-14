@@ -13,7 +13,7 @@ and `install.sh` symlinks each file into place.
 | Neovim | `~/.config/nvim/` (lazy.nvim, plugins pinned by `lazy-lock.json`) |
 | Ghostty | `~/.config/ghostty/config` |
 | mise | `~/.config/mise/config.toml` (Go, Node) |
-| Homebrew | `Brewfile` |
+| Homebrew | `Brewfile` (everywhere), `Brewfile.personal` (not on work machines) |
 
 ## New machine
 
@@ -29,7 +29,8 @@ git clone https://github.com/zsh-users/zsh-syntax-highlighting ~/.oh-my-zsh/cust
 # 3. Link everything, install Homebrew + the Brewfile, mise + its tools
 cd ~/dotfiles
 ./install.sh --dry-run   # check first
-./install.sh --brew
+./install.sh --brew          # personal Mac
+./install.sh --brew --work   # work laptop: skips Brewfile.personal
 exec zsh -l              # reload the shell so brew, nvim etc. are on PATH
 ```
 
@@ -50,6 +51,15 @@ eval "$(~/.local/bin/mise activate zsh)"
 
 Anything already in `~` gets moved to `~/.dotfiles-backup/<timestamp>/`
 before it's replaced, so running the script is safe.
+
+## Work vs personal
+
+- `Brewfile` has only things that install without an admin password.
+  OrbStack, dotnet, MongoDB and the rest are in `Brewfile.personal`, which
+  `--work` skips.
+- `.gitconfig` has no email. It includes `~/.gitconfig.local`, which the
+  install script creates on first run by asking for this machine's email
+  (personal or work). That file is never committed.
 
 ## Secrets
 

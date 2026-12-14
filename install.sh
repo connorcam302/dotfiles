@@ -5,7 +5,8 @@
 #
 #   ./install.sh            link everything
 #   ./install.sh --dry-run  show what would happen
-#   ./install.sh --brew     also run `brew bundle` on the Brewfile
+#   ./install.sh --brew     also install Homebrew + Brewfile + Brewfile.personal
+#   ./install.sh --work     work laptop: skip Brewfile.personal
 #   ./install.sh --no-mise  skip installing mise and its tools
 
 set -euo pipefail
@@ -16,12 +17,14 @@ BACKUP="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 DRY=0
 BREW=0
 MISE=1
+WORK=0
 
 for arg in "$@"; do
   case "$arg" in
     --dry-run|-n) DRY=1 ;;
     --brew) BREW=1 ;;
     --no-mise) MISE=0 ;;
+    --work) WORK=1 ;;
     *) echo "unknown option: $arg" >&2; exit 1 ;;
   esac
 done
@@ -55,6 +58,25 @@ if [ -d "$BACKUP" ]; then
   echo "Replaced files were moved to $BACKUP"
 fi
 
+# Git identity: the shared .gitconfig has no email, it includes
+# ~/.gitconfig.local, which is per machine and never committed.
+if [ ! -f "$HOME/.gitconfig.local" ]; then
+  if [ "$WORK" = 1 ]; then hint="your work email"; else hint="e.g. connorcam123@gmail.com"; fi
+  if [ "$DRY" = 1 ]; then
+    echo
+    echo "  would: ask for this machine's git email ($hint) and write ~/.gitconfig.local"
+  elif [ -t 0 ]; then
+    echo
+    read -r -p "Git email for this machine ($hint): " git_email
+    if [ -n "$git_email" ]; then
+      printf '[user]\n\temail = %s\n' "$git_email" > "$HOME/.gitconfig.local"
+      echo "wrote ~/.gitconfig.local"
+    fi
+  else
+    echo "no ~/.gitconfig.local: create it with your [user] email" >&2
+  fi
+fi
+
 # Homebrew: a fresh install isn't on PATH until a new login shell reads
 # .zprofile, so find it at its standard location and load it for this run.
 load_brew() {
@@ -75,10 +97,19 @@ if [ "$BREW" = 1 ]; then
       load_brew || { echo "Homebrew install failed" >&2; exit 1; }
     fi
   fi
-  if [ -f "$DOTFILES/Brewfile" ]; then
+  # Keep going if one item fails, so a single blocked app doesn't stop the rest
+  bundle() {
+    [ -f "$1" ] || return 0
     echo
-    echo "brew bundle"
-    run brew bundle --file="$DOTFILES/Brewfile"
+    echo "brew bundle $(basename "$1")"
+    run brew bundle --file="$1" || echo "  some items in $(basename "$1") failed, see above" >&2
+  }
+  bundle "$DOTFILES/Brewfile"
+  if [ "$WORK" = 1 ]; then
+    echo
+    echo "skipping Brewfile.personal (--work)"
+  else
+    bundle "$DOTFILES/Brewfile.personal"
   fi
 fi
 
