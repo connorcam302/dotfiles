@@ -5,10 +5,5 @@
 	required = true
 [user]
 	name = Connor Campbell
-	email = connorcam123@gmail.com
-[credential "https://github.com"]
-	helper = 
-	helper = !/opt/homebrew/bin/gh auth git-credential
-[credential "https://gist.github.com"]
-	helper = 
-	helper = !/opt/homebrew/bin/gh auth git-credential
+[include]
+	path = ~/.gitconfig.local
