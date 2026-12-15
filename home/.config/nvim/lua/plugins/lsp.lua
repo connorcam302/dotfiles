@@ -27,10 +27,13 @@ return {
 			})
 
 			-- Tailwind: not in markdown, and treat Phoenix templates as HTML.
+			-- (The base config comes from nvim-lspconfig; it's nil on versions
+			-- older than the one in lazy-lock.json, so run :Lazy restore.)
+			local tailwind_base = vim.lsp.config.tailwindcss or {}
 			vim.lsp.config("tailwindcss", {
-				filetypes = vim.tbl_filter(function(ft)
+				filetypes = tailwind_base.filetypes and vim.tbl_filter(function(ft)
 					return ft ~= "markdown"
-				end, vim.lsp.config.tailwindcss.filetypes or {}),
+				end, tailwind_base.filetypes),
 				settings = {
 					tailwindCSS = {
 						includeLanguages = {

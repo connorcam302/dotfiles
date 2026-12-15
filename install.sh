@@ -53,6 +53,22 @@ find . -type f ! -name '.DS_Store' | sed 's|^\./||' | sort | while read -r rel; 
   run ln -s "$src" "$dest"
 done
 
+# Remove links left behind by files that were deleted from the repo
+# (only symlinks that point into ./home and whose target is gone).
+find . -type d | sed 's|^\./||; s|^\.$||' | sort -u | while read -r rel; do
+  dir="$HOME${rel:+/$rel}"
+  [ -d "$dir" ] || continue
+  find "$dir" -maxdepth 1 -type l | while read -r link; do
+    target="$(readlink "$link")"
+    case "$target" in
+      "$SRC"/*) if [ ! -e "$target" ]; then
+          echo "remove  ${link#"$HOME"/} (deleted from dotfiles)"
+          run rm "$link"
+        fi ;;
+    esac
+  done
+done
+
 if [ -d "$BACKUP" ]; then
   echo
   echo "Replaced files were moved to $BACKUP"
