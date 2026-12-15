@@ -3,7 +3,7 @@ local vscode = require("config.vscode")
 return {
 	"brenoprata10/nvim-highlight-colors",
 	enabled = not vscode.is_disabled("nvim-highlight-colors"),
-	opt = {
+	opts = {
 		---Render style
 		---@usage 'background'|'foreground'|'virtual'
 		render = "background",

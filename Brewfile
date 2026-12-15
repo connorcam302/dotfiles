@@ -3,6 +3,7 @@
 # Brewfile.personal (skipped with ./install.sh --work).
 
 brew "neovim"
+brew "tree-sitter-cli"  # nvim-treesitter builds parsers with it
 brew "tmux"
 brew "fzf"      # used by fzf-lua in Neovim
 brew "git-lfs"  # .gitconfig sets an LFS filter that requires it
