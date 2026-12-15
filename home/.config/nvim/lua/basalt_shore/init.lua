@@ -324,6 +324,27 @@ local function highlights(c)
 	}
 end
 
+-- oil-git-status: same colours as gitsigns, for staged and unstaged columns.
+local function oil_git_status(c, hl)
+	local by_status = {
+		Added = c.accent,
+		Untracked = c.accent,
+		Copied = c.accent,
+		Modified = c.blue,
+		TypeChanged = c.blue,
+		Renamed = c.yellow,
+		Deleted = c.red,
+		Unmerged = c.red,
+		Ignored = c.comment,
+	}
+	for status, colour in pairs(by_status) do
+		for _, column in ipairs({ "Index", "WorkingTree" }) do
+			hl["OilGitStatus" .. column .. status] = { fg = colour, bold = status == "Unmerged" }
+		end
+	end
+	return hl
+end
+
 local function terminal_colours(c)
 	-- ANSI 0-15 for :terminal. Normal slots use the theme's colours; the
 	-- black/white and bright slots are derived from its greys and accents.
@@ -359,7 +380,7 @@ function M.load()
 	vim.g.colors_name = "basalt-shore"
 
 	local c = require("basalt_shore.palette").get()
-	for group, spec in pairs(highlights(c)) do
+	for group, spec in pairs(oil_git_status(c, highlights(c))) do
 		vim.api.nvim_set_hl(0, group, spec)
 	end
 	terminal_colours(c)

@@ -16,6 +16,7 @@ if vim.g.vscode then
 	M.disable_plugin("harpoon")
 	M.disable_plugin("gitsigns.nvim")
 	M.disable_plugin("oil.nvim")
+	M.disable_plugin("oil-git-status.nvim")
 	M.disable_plugin("rainbow-delimiters.nvim")
 	M.disable_plugin("nvim-treesitter")
 	M.disable_plugin("nvim-lspconfig")
