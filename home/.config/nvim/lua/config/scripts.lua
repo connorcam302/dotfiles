@@ -1,7 +1,8 @@
 vim.api.nvim_create_autocmd("TextYankPost", {
 	group = vim.api.nvim_create_augroup("highlight-yank", { clear = true }),
 	callback = function()
-		vim.hl.on_yank()
+		-- vim.hl.hl_op replaces on_yank in Neovim 0.13 (on_yank goes in 0.14)
+		;(vim.hl.hl_op or vim.hl.on_yank)()
 	end,
 })
 
