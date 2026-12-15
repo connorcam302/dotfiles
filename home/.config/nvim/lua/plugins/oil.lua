@@ -18,7 +18,7 @@ return {
 		delete_to_trash = true, -- dd + :w goes to the macOS Trash, not gone for good
 		skip_confirm_for_simple_edits = false,
 		view_options = {
-			show_hidden = false, -- g. to toggle
+			show_hidden = true, -- g. to toggle
 		},
 	},
 }
