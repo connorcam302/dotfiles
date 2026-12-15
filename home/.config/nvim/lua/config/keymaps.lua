@@ -1,8 +1,7 @@
 local set = vim.keymap.set
 vim.g.mapleader = " "
 
--- Exit to file tree
-set("n", "<leader>pv", vim.cmd.Ex)
+-- File explorer: <leader>pv and - open oil (lua/plugins/oil.lua)
 
 -- Clear highlight on search
 set('n', '<Esc>', '<cmd>nohlsearch<CR>')
