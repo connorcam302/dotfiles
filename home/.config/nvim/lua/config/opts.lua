@@ -27,6 +27,9 @@ opt.updatetime = 50
 
 opt.termguicolors = true
 
+-- Terminal and Neovide both use a Nerd Font (icons in diagnostics etc.)
+vim.g.have_nerd_font = true
+
 opt.clipboard = "unnamedplus"
 
 opt.breakindent = true

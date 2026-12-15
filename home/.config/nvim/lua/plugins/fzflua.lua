@@ -8,8 +8,8 @@ return {
 	keys = {
 		{ "<leader>pf", "<cmd>lua require('fzf-lua').files()<CR>", desc = "Find files" },
 		{ "<leader>ps", "<cmd>lua require('fzf-lua').live_grep()<CR>", desc = "Find line" },
-		{ "<C-l>", "<cmd>lua require('fzf-lua').quickfix()<CR>" },
-		desc = "Send to quickfix",
+		{ "<C-l>", "<cmd>lua require('fzf-lua').quickfix()<CR>", desc = "Quickfix list" },
+		{ "<leader>sp", "<cmd>lua require('fzf-lua').spell_suggest()<CR>", desc = "Spelling suggestions" },
 	},
 	config = function()
 		local fzf = require("fzf-lua")

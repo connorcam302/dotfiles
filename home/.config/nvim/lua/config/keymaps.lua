@@ -27,8 +27,8 @@ set("n", "Q", "<nop>")
 -- Exit insert mode override
 set("i", "<C-c>", "<Esc>")
 
--- Toggle linewrap
-set("n", "<leader>w", function()
+-- Toggle linewrap (<leader>q/w/e/r are harpoon slots)
+set("n", "<leader>tw", function()
 	if vim.wo.wrap then
 		vim.wo.wrap = false
 		print("Wrap: OFF")

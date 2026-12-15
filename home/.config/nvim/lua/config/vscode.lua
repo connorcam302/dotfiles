@@ -14,6 +14,7 @@ if vim.g.vscode then
 	M.disable_plugin("fzf-lua")
 	M.disable_plugin("lualine.nvim")
 	M.disable_plugin("harpoon")
+	M.disable_plugin("gitsigns.nvim")
 	M.disable_plugin("nvim-treesitter")
 	M.disable_plugin("nvim-lspconfig")
 end

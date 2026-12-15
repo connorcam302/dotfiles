@@ -230,6 +230,11 @@ local function highlights(c)
 		GitSignsAdd = { fg = c.accent },
 		GitSignsChange = { fg = c.blue },
 		GitSignsDelete = { fg = c.red },
+		GitSignsCurrentLineBlame = { fg = c.comment, italic = true },
+		DiagnosticVirtualLinesError = { fg = c.red, bg = c.red_surface },
+		DiagnosticVirtualLinesWarn = { fg = c.yellow, bg = c.yellow_surface },
+		DiagnosticVirtualLinesInfo = { fg = c.blue, bg = c.blue_surface },
+		DiagnosticVirtualLinesHint = { fg = c.accent, bg = c.accent_surface },
 
 		-- blink.cmp
 		BlinkCmpMenu = { link = "Pmenu" },
