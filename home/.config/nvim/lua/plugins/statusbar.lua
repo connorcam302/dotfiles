@@ -8,7 +8,7 @@ return {
 		require("lualine").setup({
 			options = {
 				icons_enabled = false,
-				theme = "auto",
+				theme = "basalt_shore",
 				component_separators = "",
 				section_separators = "",
 			},

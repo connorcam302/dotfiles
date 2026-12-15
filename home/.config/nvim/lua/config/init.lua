@@ -3,6 +3,7 @@ require("config.opts")
 require("config.scripts")
 require("config.diagnostics")
 require("config.neovide")
+require("config.colourscheme")
 
 -- Bootstrap lazy.nvim
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
@@ -35,7 +36,7 @@ require("lazy").setup({
 	},
 	-- Configure any other settings here. See the documentation for more details.
 	-- colorscheme that will be used when installing plugins.
-	install = { colorscheme = { "habamax" } },
+	install = { colorscheme = { "basalt-shore", "habamax" } },
 	-- automatically check for plugin updates
 	checker = { enabled = false },
 	ui = {
