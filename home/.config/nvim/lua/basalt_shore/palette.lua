@@ -1,7 +1,8 @@
 -- Basalt Shore: dark blue-grey basalt with a mint accent, and a pale light variant.
 -- Values come from the Basalt Shore theme (by ultramenid) used in Rex.
 -- Entries marked "derived" have no equivalent in the theme's palette and were
--- chosen to fit next to it (comment grey, the magenta slot, bright ANSI colours).
+-- chosen to fit next to it (comment grey, the lilac used for properties and the
+-- magenta ANSI slot, bright ANSI colours).
 
 local M = {}
 
