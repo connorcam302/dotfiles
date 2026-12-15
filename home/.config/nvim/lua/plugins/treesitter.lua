@@ -31,10 +31,16 @@ return {
 	build = ":TSUpdate",
 	config = function()
 		local ts = require("nvim-treesitter")
+		if vim.fn.has("nvim-0.12") == 0 then
+			vim.notify("nvim-treesitter needs Neovim 0.12 or newer", vim.log.levels.WARN)
+			return
+		end
 		if type(ts.install) ~= "function" then
 			-- Older nvim-treesitter (pre-rewrite API) than the one in lazy-lock.json.
+			-- If :Lazy restore doesn't fix it, lazy-lock.json was rewritten with the
+			-- old version: git checkout it from the dotfiles repo, then restore.
 			vim.notify(
-				"nvim-treesitter is out of date for this config: run :Lazy restore (needs Neovim 0.12+)",
+				"nvim-treesitter is older than lazy-lock.json: run :Lazy restore",
 				vim.log.levels.WARN
 			)
 			return
