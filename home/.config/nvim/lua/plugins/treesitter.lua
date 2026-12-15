@@ -53,7 +53,13 @@ return {
 		end
 
 		local function attach(buf, lang)
-			if not vim.api.nvim_buf_is_valid(buf) or not pcall(vim.treesitter.start, buf, lang) then
+			if not vim.api.nvim_buf_is_valid(buf) then
+				return
+			end
+			-- Starting treesitter turns off regex highlighting, so only do it when
+			-- there are highlight queries for this language (otherwise: no colour).
+			local ok, query = pcall(vim.treesitter.query.get, lang, "highlights")
+			if not ok or not query or not pcall(vim.treesitter.start, buf, lang) then
 				return
 			end
 			if regex_highlight[lang] then
@@ -70,7 +76,9 @@ return {
 				if not lang then
 					return
 				end
-				if vim.treesitter.language.add(lang) then
+				-- Go by what this nvim-treesitter installed, not by any parser on the
+				-- runtimepath: parsers left by the old version don't match its queries.
+				if vim.tbl_contains(ts.get_installed("parsers"), lang) then
 					attach(args.buf, lang)
 				elseif available[lang] then
 					-- Auto-install parsers for new languages, then start on this buffer.
@@ -79,6 +87,8 @@ return {
 							attach(args.buf, lang)
 						end)
 					end)
+				elseif vim.treesitter.language.add(lang) then
+					attach(args.buf, lang) -- parsers that only ship with Neovim itself
 				end
 			end,
 		})
