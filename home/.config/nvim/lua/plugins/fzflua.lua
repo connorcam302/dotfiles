@@ -3,7 +3,12 @@ local vscode = require("config.vscode")
 return {
 	"ibhagwan/fzf-lua",
 	dependencies = { "nvim-tree/nvim-web-devicons" },
-	opts = {},
+	opts = {
+		-- In Rex, the default background process that lists files and grep
+		-- results sometimes leaks stray text (e.g. ^D) into the prompt.
+		files = { multiprocess = false },
+		grep = { multiprocess = false },
+	},
 	enabled = not vscode.is_disabled("fzf-lua"),
 	keys = {
 		{ "<leader>pf", "<cmd>lua require('fzf-lua').files()<CR>", desc = "Find files" },
