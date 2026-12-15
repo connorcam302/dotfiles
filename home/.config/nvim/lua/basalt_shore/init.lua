@@ -237,6 +237,15 @@ local function highlights(c)
 		DiagnosticVirtualLinesInfo = { fg = c.blue, bg = c.blue_surface },
 		DiagnosticVirtualLinesHint = { fg = c.accent, bg = c.accent_surface },
 
+		-- rainbow-delimiters (bracket depth)
+		RainbowDelimiterYellow = { fg = c.yellow },
+		RainbowDelimiterViolet = { fg = c.magenta },
+		RainbowDelimiterBlue = { fg = c.blue },
+		RainbowDelimiterGreen = { fg = c.accent },
+		RainbowDelimiterCyan = { fg = c.cyan },
+		RainbowDelimiterRed = { fg = c.red },
+		RainbowDelimiterOrange = { fg = c.red_bright },
+
 		-- blink.cmp
 		BlinkCmpMenu = { link = "Pmenu" },
 		BlinkCmpMenuBorder = { fg = c.border, bg = c.bg_float },
