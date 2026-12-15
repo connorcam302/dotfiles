@@ -6,5 +6,7 @@ brew "neovim"
 brew "tree-sitter-cli"  # nvim-treesitter builds parsers with it
 brew "tmux"
 brew "fzf"      # used by fzf-lua in Neovim
+brew "ripgrep"  # fzf-lua live_grep (<leader>ps); respects .gitignore
+brew "fd"       # fzf-lua files (<leader>pf); respects .gitignore
 brew "git-lfs"  # .gitconfig sets an LFS filter that requires it
 brew "lazygit"
